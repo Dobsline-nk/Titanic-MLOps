@@ -1,0 +1,42 @@
+name: MLOps Titanic Pipeline
+
+on:
+  push:
+    branches: 
+      - [cite_start]"develop"       # Déclenche sur la branche develop [cite: 45]
+      - [cite_start]"feature/*"     # Déclenche sur n'importe quelle branche feature [cite: 41]
+
+jobs:
+  # Cette partie s'exécute pour TOUS les pushs (feature/* et develop)
+  train-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        [cite_start]run: pip install -r requirements.txt [cite: 43, 47]
+
+      - name: Train model
+        [cite_start]run: python src/train.py [cite: 44, 48]
+
+  # Cette partie ne s'exécute QUE sur la branche develop
+  build-and-push-docker:
+    needs: train-and-test
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        [cite_start]run: docker build -t votre-pseudo/titanic-api:latest . [cite: 49]
+
+      - name: Push to Docker Hub
+        # Note: Cette étape nécessite des "Secrets" sur GitHub pour fonctionner
+        [cite_start]run: echo "Ici on ajoute les commandes de publication" [cite: 50]
