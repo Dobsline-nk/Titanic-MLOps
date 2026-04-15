@@ -21,7 +21,7 @@ X['Age'] = X['Age'].fillna(X['Age'].mean())
 print("\n=== APERÇU DES DONNÉES PRÉTRAITÉES ===")
 print(X.head())  # Affiche les 5 premières lignes
 print("\n=== INFOS SUR LES DONNÉES ===")
-print(X.info())
+print(X.info()
 print("======================================\n")
 
 # Entraînement
@@ -32,3 +32,4 @@ model.fit(X_train, y_train)
 # Métriques
 predictions = model.predict(X_test)
 print(f"Accuracy du modèle : {accuracy_score(y_test, predictions):.2f}")
+print("Vérification finale de la pipeline") # Commentaire de test
